@@ -852,7 +852,7 @@ function bassNote(fret, code, course, starts, numeric){
       svgText(this.DOMObj, curx + shiftright, cury+systemStep()-(ld/2), "bass", false, false, this.fret);
     } else if (curTabType == "French"){
 				if(!this.numeric){
-					if(this.TC[1]!="X"){ // TERRIBLE HACK because of luteconv adding extra X
+					if(!this.TC.includes("X")){ // TERRIBLE HACK because of luteconv adding extra X
 							drawSlashes(this.DOMObj, this.course);
 					}
 					else {

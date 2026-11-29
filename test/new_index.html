@@ -250,7 +250,7 @@ function export_SVG_as_SVG(chords) {
 			<button class="reditbutton" id="undobutton" onclick="javascript:TabCodeDocument.parameters.history.undo();">Undo</button> <button class="reditbutton" id="redobutton" onclick="javascript:TabCodeDocument.parameters.history.redo();">Redo</button> <button class="reditbutton" id="revertbutton" onclick="javascript:revert();">Revert</button><br/><button   class="reditbutton" id="revertbutton" onclick="javascript:tidy_rhythms();">Tidy Rhythms</button>  <button  class="reditbutton" id="revertbutton" onclick="javascript:augment_rhythms();">Rss x 2</button>  <button  class="reditbutton" id="revertbutton" onclick="javascript:diminish_rhythms();">Rss / 2</button> 
 		</div>
 		<div class="widerright" id="playback">
-			<div id="audioStatus" role="status">Ready — aligned WAV samples</div>
+			<div id="audioStatus" role="status">Ready — aligned MP3 samples</div>
 			<label><input type="checkbox" id="followPlayback" onchange="toggleFollowPlayback()"> Follow playback</label>
 			<button onclick="javascript:  playOrResume(); ">Play</button> 
 <!-- 			<button onclick="javascript:  jsPlay(false, false, (start_wordi-1)); ">Play from click</button>  -->
@@ -263,8 +263,12 @@ function export_SVG_as_SVG(chords) {
 			</select>
 			<small> 
 				<label class="tempo">Tempo: 
-				<input id="tempoSlider" type="range" min="30" max="480" value="240" onchange="showTempoValue(this.value);" onload="showTempoValue(this.value);" onmouseup="updateTempo();" />
+				<input id="tempoSlider" type="range" min="30" max="480" value="240" oninput="showTempoValue(this.value);" />
 				</label> 
+				<div class="editbutton" id='tempoReadOut'>
+					<span id='tempoReadOutvalue'></span> <!-- bpm -->
+				</div>
+				<script>showTempoValue();</script>
 				<div class="editbutton" id='tempoReadOut'>
 					<span id='tempoReadOutvalue'></span> bpm
 				</div>
@@ -585,7 +589,7 @@ function export_SVG_as_SVG(chords) {
 <!-- 
 <div id="editor_container" class="editor_left" style="bottom: 0; margin-left: 15px; margin-right: 15px; margin-bottom: 15px; width: 1000px;top: 270px; position: fixed; y-overflow: auto; overflow-x: scroll;" onscroll="getEditorScroll()">
  -->
-<div id="editor_container" class="editor_left" style="bottom: 0; margin-left: 15px; margin-right: 15px; margin-bottom: 15px; width: 1200px; position: relative; y-overflow: scroll; overflow-x: scroll;resize: horizontal;" onscroll="getEditorScroll()">
+<div id="editor_container" class="editor_left" style="bottom: 0; margin-left: 15px; margin-right: 15px; margin-bottom: 15px; width: 75%; position: relative; y-overflow: scroll; overflow-x: scroll;resize: horizontal;" onscroll="getEditorScroll()">
 	<div id="editor">
 		<div id="rendered" class="notation">
 <!-- 			<svg class="rendered" id="notation" width="900px"  ></svg>  -->
@@ -593,10 +597,12 @@ function export_SVG_as_SVG(chords) {
 		</div>
 	</div>
 </div>
+<!-- 
 <div id="resultTab" class="hasControls">
+ -->
 </div>
-<div id="code_container" style="width: 30%; position: fixed; top: 30px; left: 75%">
-	<div id="codediv" >
+<div id="code_container" style="width: 30%; position: absolute; left: 78%">
+	<div id="codediv"  style="width: 25%;">
 <!-- 
 		<button id="choose_tcfile" onclick="displayTabCodeFromTCFile()">Import TabCode</button>
 		<span id="tcchooser" hidden>
@@ -628,8 +634,8 @@ document.querySelector("#TCfiles").onchange = function() {
   function displayTabCodeFromTCFile() {
 // 	document.getElementById('choose_tcfile').hidden=true;
 // 	document.getElementById('tcchooser').hidden=false;
-	document.getElementById('midichooser').hidden=true;
-	document.getElementById('choose_midifile').hidden=false;
+// 	document.getElementById('midichooser').hidden=true;
+// 	document.getElementById('choose_midifile').hidden=false;
 // 	document.getElementById("TCfiletoRead").addEventListener("change",function(){
 	document.getElementById("TCfiles").addEventListener("change",function(){
 		  var tcfile = this.files[0];
@@ -661,8 +667,10 @@ document.querySelector("#TCfiles").onchange = function() {
  -->
 		</span>
 		<br>
+<!-- 
 		<button id="choose_midifile" onclick="displayTabCodeFromMIDIFile()">Import MIDI</button>
 		<span id="midichooser" hidden><input type="file" id="MIDIfiletoRead" class="midi-file-input" /> </span>
+ -->
 <script>
 
   function displayTabCodeFromURL() {
@@ -688,30 +696,31 @@ document.querySelector("#TCfiles").onchange = function() {
 		}
 	}
 
-  function displayTabCodeFromMIDIFile() {
-	document.getElementById('choose_midifile').hidden=true;
-	document.getElementById('midichooser').hidden=false;	
-	document.getElementById('tcchooser').hidden=true;	
-	document.getElementById('choose_tcfile').hidden=false;
-	document.getElementById("MIDIfiletoRead").addEventListener("change",function(){
-		  var midifile = this.files[0];
-		  var name = midifile.name;
-		  if (midifile) {
-			 logger.log("File is "+name)
-			 if(name.substring(name.length-4,name.length)==".mid") {
-				 theTabCode = get_and_convert_MIDI(tempPath(midifile),name,setAndRedrawTabcodeFun); // user might want to change name
-				 logger.log(theTabCode)
-				}
-			else alert(name+" is not a MIDI file! Please try again!")
-			}
-		},false);
-	}
+//   function displayTabCodeFromMIDIFile() {
+// 	document.getElementById('choose_midifile').hidden=true;
+// 	document.getElementById('midichooser').hidden=false;	
+// 	document.getElementById('tcchooser').hidden=true;	
+// 	document.getElementById('choose_tcfile').hidden=false;
+// 	document.getElementById("MIDIfiletoRead").addEventListener("change",function(){
+// 		  var midifile = this.files[0];
+// 		  var name = midifile.name;
+// 		  if (midifile) {
+// 			 logger.log("File is "+name)
+// 			 if(name.substring(name.length-4,name.length)==".mid") {
+// 				 theTabCode = get_and_convert_MIDI(tempPath(midifile),name,setAndRedrawTabcodeFun); // user might want to change name
+// 				 logger.log(theTabCode)
+// 				}
+// 			else alert(name+" is not a MIDI file! Please try again!")
+// 			}
+// 		},false);
+// 	}
 </script>
 
 <!-- 		<br> -->
 		<button id="tcshow" onclick="tcShow();" style="display:none">Show TabCode </button> 
 		<button id="tchide" onclick="tcHide();"  style="display:none">Hide TabCode</button> 
-		<div id="tcspan">
+<!-- 		<div id="tcspan" style=" width:250px"> -->
+		<div id="tcspan" style=" width:250px">
 			<textarea style=" height:400px; width:250px; resize: both" rows="6" cols="68" id="code" onkeyup="if(!TabCodeDocument || TabCodeDocument.code != this.value){ refreshFromTabCode();}"></textarea>
 			<br>
 			<button id="tcdownload" onclick="download();">Download TabCode </button> 

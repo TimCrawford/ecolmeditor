@@ -504,17 +504,25 @@ function Chord(flag, dotted, mainCourses, bassCourses, start, finish, lbeams, rb
     }
   };
   this.drawBassCourses = function(){
+		var yshift=0;
+		var numDrawn = 0;
     for(var i=0; i<bassCourses.length; i++){
+//       var numDrawn = 0;
+// 			var yshift=0;
       if(this.bassCourses[i]){
+// 				if(bassCourses.length>1) this.bass_yshift = Number(i*(ld/2));
         var extraClasses = [];
         for(var j=0; j<this.selections.length; j++){
           if(this.selections[j].appliesToNote(this.bassCourses[i], this)){
             extraClasses.push("select-"+j);
           }
         } 
-        var yshift=0;
-        if(typeof this.bass_yshift != "undefined") yshift = this.bass_yshift;
+//         var yshift=0;
+//         if(typeof this.bass_yshift != "undefined") yshift = this.bass_yshift;
+//         if(typeof this.bass_yshift != "undefined") yshift += Number(i*(ld/2));
+        yshift += Number(numDrawn*(ld*1.5));
         this.bassCourses[i].draw(this.DOMObj, extraClasses,yshift);
+        numDrawn++;
       }
     }
   };
@@ -843,14 +851,18 @@ function bassNote(fret, code, course, starts, numeric){
     } else if(this.fret==/^\d{1}$/){ // FIXME: No idea
       svgText(this.DOMObj, curx + shiftright, cury+systemStep()-(ld/2), "bass", false, false, this.fret);
     } else if (curTabType == "French"){
-      if(!this.numeric){
-        drawSlashes(this.DOMObj, this.course);
-        svgText(this.DOMObj, curx + shiftright, cury+systemStep()-(ld*2/3)+this.course*3,
-          "bassnote French "+curFontName+extraClasses, false, false, this.fret);
-      } else {
-        svgText(this.DOMObj, curx, cury+systemStep()-(ld*2/3),
-          "bassnote French "+curFontName+extraClasses, false, false, this.course);
-      }
+				if(!this.numeric){
+					if(this.TC[1]!="X"){ // TERRIBLE HACK because of luteconv adding extra X
+							drawSlashes(this.DOMObj, this.course);
+					}
+					else {
+					}
+					svgText(this.DOMObj, curx + shiftright, cury+systemStep()-(ld*2/3)+this.course*3,
+						"bassnote French "+curFontName+extraClasses, false, false, this.fret);
+				} else {
+					svgText(this.DOMObj, curx, cury+systemStep()-(ld*2/3),
+						"bassnote French "+curFontName+extraClasses, false, false, this.course);
+				}
     } else {
       drawItalianSlashes(this.DOMObj, this.course);
       svgText(this.DOMObj, curx, cury+(ld*2/3)-this.course*3,

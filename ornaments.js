@@ -544,6 +544,7 @@ this.draw = function(xpos, ypos, svgel, note) {
 		if(note && note.xpos) {
 			let firstPoint = this.notePoint(note, 7); // just under main note
 			let nextNote = this.getNextNoteInChord(note);
+			if(!nextNote) return; // !! when (S) is at end of the chord (WRONG!!)
 			let topy = firstPoint[1];
 			if(nextNote.tType=="BassNote") var coursediff = 5 - note.course; //crude!!			
 			else var coursediff = nextNote.course - note.course;
@@ -653,6 +654,7 @@ function EnsembleLine(code) {
 		let firstPoint = this.notePoint(this.startNote, 7);
 		let x = firstPoint[0]-2
 		let nextNote = this.getNextNoteInChord(this.startNote)
+		if(!nextNote) return; // !! when (E) is at end of the chord (WRONG!!)
 		let endPoint = this.notePoint(nextNote, 2);
 			let topy = firstPoint[1];
 			let boty = topy

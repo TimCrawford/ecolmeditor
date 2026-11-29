@@ -708,7 +708,7 @@ function diminish_rhythms() {
 function tcShow() {
   if (document.getElementById('tcspan')) {
     $(document.getElementById('tcspan')).show();
-    document.getElementById('tcspan').style.width = Math.max(parseInt(TabCodeDocument.SVG.style.width), 250) + 'px';
+//     document.getElementById('tcspan').style.width = Math.max(parseInt(TabCodeDocument.SVG.style.width), 250) + 'px';
     $(document.getElementById('tcshow')).hide();
     $(document.getElementById('tchide')).show();
   }

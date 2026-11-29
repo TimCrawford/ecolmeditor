@@ -8,6 +8,7 @@ var leadTime = 0.1;
 //  PLAYBACK FUNCTIONS
 
 function jsPlay(start, end, starti){
+//   var audioEnd = { time: playbackStart };
   jsStop();
   playing = false;
   ctx = new AudioContext();
@@ -29,8 +30,20 @@ function jsPlay(start, end, starti){
     if(ctx !== playContext) return;
     if(ctx.state !== 'running') throw new Error('Audio is suspended. Click Play again.');
     var now = ctx.currentTime + Math.max(0.05, leadTime);
-    var playbackStart = now;
-    playbackMessage('Playing');
+		var playbackStart = now;
+		var audioEnd = { time: playbackStart };
+    var finalChordIndex = -1;
+
+		if (!end) {
+			for (var j = words.length - 1; j >= starti; j--) {
+				if (words[j].tType === "Chord" && words[j].sounds()) {
+					finalChordIndex = j;
+					break;
+				}
+			}
+		}
+
+		playbackMessage('Playing');
     playing=new Playing();
     playing.doc = TabCodeDocument;
     playing.words = words;
@@ -43,14 +56,23 @@ function jsPlay(start, end, starti){
       started = true;
       if(words[i].tType==="Chord"){
         if(!playing.wordi && playing.wordi!==0) playing.wordi = i;
-        now = bufferChord(words[i], now, playInstrument, i, words);
+
+//         now = bufferChord(words[i], now, playInstrument, i, words);
+//         now = bufferChord(words[i], now, playInstrument, i, words, audioEnd);
+				now = bufferChord(words[i], now, playInstrument, i, words, audioEnd, i === finalChordIndex);
+
       }
       if(end && end===words[i]) break;
     }
     TabCodeDocument.duration = (now-playbackStart)*64;
     $(".playback.control").toggleClass("start", false);
     $(".playback.control").toggleClass("stop", true);  
-    playingTimeout = setTimeout(switchControls, (now-ctx.currentTime+0.05)*1000);
+//     playingTimeout = setTimeout(switchControls, (now-ctx.currentTime+0.05)*1000);
+    var playbackEnd = Math.max(now, audioEnd.time);
+		playingTimeout = setTimeout(
+			switchControls,
+			(playbackEnd - ctx.currentTime + 0.05) * 1000
+		);
   }).catch(function(error){
     if(ctx !== playContext) return;
     jsStop();
@@ -293,7 +315,11 @@ function extraDurBass(course, index, words){
   }
   return dur;
 }
-function bufferChord(chord, t, instrument, wordi, words){
+// function bufferChord(chord, t, instrument, wordi, words){
+// function bufferChord(chord, t, instrument, wordi, words, audioEnd){
+
+function bufferChord(chord, t, instrument, wordi, words, audioEnd, isFinalChord) {
+
   var notes = chord.pitches();
   // Tab durations in this program use 1 as the tatum (i.e. demi-semi-hemi whatever), so ...
   var baseDur = (chord.dur / 64);
@@ -313,9 +339,15 @@ function bufferChord(chord, t, instrument, wordi, words){
       var pitch = chord.mainCourses[i].pitch(chord.tuning);
       if(pitch){
         var soundingDur = dur+(extraDurMain(i, wordi, words)/(3/2*tempoFactor));
-        src = instrument.play(noteName(pitch), t,
-                            soundingDur * legato_factor);
-      }
+//         src = instrument.play(noteName(pitch), t,
+//                             soundingDur * legato_factor);
+// 					var noteDuration = soundingDur * legato_factor;
+					var noteDuration = soundingDur * legato_factor * (isFinalChord ? 2 : 1);
+					src = instrument.play(noteName(pitch), t, noteDuration);
+					
+					if (src && audioEnd) {
+						audioEnd.time = Math.max(audioEnd.time, t + noteDuration);
+					}      }
     }
   }
   for(i=0; i<chord.bassCourses.length; i++){
@@ -323,9 +355,16 @@ function bufferChord(chord, t, instrument, wordi, words){
       var pitch = chord.bassCourses[i].pitch(chord.tuning);
       if(pitch){
         var soundingDur = dur+(extraDurBass(i, wordi, words)/(3/2*tempoFactor));
-        src = instrument.play(noteName(pitch), t,
-                            soundingDur * legato_factor);
-      }
+//         src = instrument.play(noteName(pitch), t,
+//                             soundingDur * legato_factor);
+// 				var noteDuration = soundingDur * legato_factor;
+				var noteDuration = soundingDur * legato_factor * (isFinalChord ? 2 : 1);
+				src = instrument.play(noteName(pitch), t, noteDuration);
+				
+				if (src && audioEnd) {
+					audioEnd.time = Math.max(audioEnd.time, t + noteDuration);
+				}      
+			}
     }
   }
   return t+dur;

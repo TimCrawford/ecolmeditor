@@ -1,6 +1,7 @@
 var events = [];
 var tempo = false;
 var legato_factor = 1.1;
+var finalChordExtension = 1.8;
 var playing = false;
 var thesoundfont = false;
 var leadTime = 0.1;
@@ -342,7 +343,7 @@ function bufferChord(chord, t, instrument, wordi, words, audioEnd, isFinalChord)
 //         src = instrument.play(noteName(pitch), t,
 //                             soundingDur * legato_factor);
 // 					var noteDuration = soundingDur * legato_factor;
-					var noteDuration = soundingDur * legato_factor * (isFinalChord ? 2 : 1);
+					var noteDuration = soundingDur * legato_factor * (isFinalChord ? finalChordExtension : 1);
 					src = instrument.play(noteName(pitch), t, noteDuration);
 					
 					if (src && audioEnd) {
@@ -358,7 +359,7 @@ function bufferChord(chord, t, instrument, wordi, words, audioEnd, isFinalChord)
 //         src = instrument.play(noteName(pitch), t,
 //                             soundingDur * legato_factor);
 // 				var noteDuration = soundingDur * legato_factor;
-				var noteDuration = soundingDur * legato_factor * (isFinalChord ? 2 : 1);
+				var noteDuration = soundingDur * legato_factor * (isFinalChord ? finalChordExtension : 1);
 				src = instrument.play(noteName(pitch), t, noteDuration);
 				
 				if (src && audioEnd) {

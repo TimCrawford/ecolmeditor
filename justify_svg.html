@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title></title>
+  <style type="text/css">
+	.start, .end {
+		stroke-width: 3px;
+		stroke:red;
+		fill:red;
+	}
+	.barline {
+		stroke-width: 2px;
+		stroke: green;
+		fill: green;
+	}
+	.staffline {
+		stroke-width: 1px;
+		stroke: black;
+		fill: black;
+	}
+	.tiny {
+		font-family: Times;
+		font-size: 30%;
+	}
+	.small {
+		font-family: Times;
+		font-size: 50%;
+	}
+	.margin {
+		stroke:blue;
+		stroke-width:2px;
+		fill:blue;
+	}
+	.thin {
+		stroke:black;
+		stroke-width:0.5px;
+	}
+	text {
+	}
+  </style>
+</head>
+<body>
+	 <svg xmlns:xlink="http://www.w3.org/1999/xlink" id="Chords"  xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 500 500">
+
+<g transform="translate(0, 10)">				
+	<text x="10" y="3">A, none:</text>
+	<line class="margin" x1="20" y1="16" x2="20" y2="84"/>
+	<g>
+		<text class="small" x="65" y="15">music</text>
+		<line class="thin" x1="30" x2="62" y1="13" y2="13"/>
+		<line class="thin" x1="86" x2="120" y1="13" y2="13"/>
+		<line class="start" x1="30" y1="20" x2="30" y2="80"/>
+		<text x="40" y="52">a</text>
+		<text x="50" y="52">b</text>
+		<line class="barline" x1="75" y1="20" x2="75" y2="80"/>
+		<text x="80" y="52">c</text>
+		<text x="110" y="52">d</text>
+		<line class="end" x1="120" y1="20" x2="120" y2="80"/>
+	</g>
+	<line class="staffline" x1="20" y1="40" x2="300" y2="40"/>
+	<line class="staffline" x1="20" y1="55" x2="300" y2="55"/>
+
+	<line class="margin" x1="300" y1="16" x2="300" y2="84"/>
+
+	<text class="tiny" x="2" y="97">margin</text>
+	<line class="thin" fill="black" x1="19" y1="91" x2="19" y2="95"/>
+	<text class="tiny" x="20.5" y="97">start</text>
+	<line class="thin" fill="black" x1="30" y1="91" x2="30" y2="95"/>
+	<text class="tiny" x="110" y="97">end</text>
+	<line class="thin" fill="black" x1="120" y1="91" x2="120" y2="95"/>
+</g>
+
+<g transform="translate(0, 130)">				
+	<text x="10" y="3">B, indented 50px:</text>
+	<line class="margin" x1="20" y1="16" x2="20" y2="84"/>
+	<g transform="translate(50,0)">
+		<text class="small" x="65" y="15">music</text>
+		<line class="thin" x1="30" x2="62" y1="13" y2="13"/>
+		<line class="thin" x1="86" x2="120" y1="13" y2="13"/>
+		<line class="start" x1="30" y1="20" x2="30" y2="80"/>
+		<text x="40" y="52">a</text>
+		<text x="50" y="52">b</text>
+		<line class="barline" x1="75" y1="20" x2="75" y2="80"/>
+		<text x="80" y="52">c</text>
+		<text x="110" y="52">d</text>
+		<line class="end" x1="120" y1="20" x2="120" y2="80"/>
+	</g>
+	<line class="staffline" x1="80" y1="40" x2="300" y2="40"/>
+	<line class="staffline" x1="80" y1="55" x2="300" y2="55"/>
+	<line class="margin" x1="300" y1="16" x2="300" y2="84"/>
+
+	<text class="tiny" x="2" y="97">margin</text>
+	<line class="thin" fill="black" x1="19" y1="91" x2="19" y2="95"/>
+	<text class="tiny" x="42" y1="91" y="97">indent</text>
+	<line class="thin" fill="black" x1="67" y1="91" x2="67" y2="95"/>
+	<text class="tiny" x="69" y="97">start</text>
+	<line class="thin" fill="black" x1="80" y1="91" x2="80" y2="95"/>
+	<text class="tiny" x="160" y="97">end</text>
+	<line class="thin" fill="black" x1="170" y1="91" x2="170" y2="95"/>
+</g>	
+
+
+<g transform="translate(0, 250)">				
+	<text x="10" y="3">C, indented 50px and justified:</text>
+	<line class="margin" x1="20" y1="16" x2="20" y2="84"/>
+	<g transform="translate(50,0)">
+		<text class="small" x="125" y="15">music</text>
+		<line class="thin" x1="30" x2="122" y1="13" y2="13"/>
+		<line class="thin" x1="146" x2="249" y1="13" y2="13"/>
+		<line class="start" x1="30" y1="20" x2="30" y2="80"/>
+
+		<text x="47.6" y="52">a</text>
+		<text x="70" y="52">b</text>
+		<line class="barline" x1="133" y1="20" x2="133" y2="80"/>
+		<text x="145.2" y="52">c</text>
+		<text x="232" y="52">d</text>
+
+		<line class="end" x1="249" y1="20" x2="249" y2="80"/>
+	</g>
+	<line class="staffline" x1="80" y1="40" x2="300" y2="40"/>
+	<line class="staffline" x1="80" y1="55" x2="300" y2="55"/>
+	<line class="margin" x1="300" y1="16" x2="300" y2="84"/>
+
+	<text class="tiny" x="2" y="97">margin</text>
+	<line class="thin" fill="black" x1="19" y1="91" x2="19" y2="95"/>
+	<text class="tiny" x="42" y="97">indent</text>
+	<line class="thin" fill="black" x1="67" y1="91" x2="67" y2="95"/>
+	<text class="tiny" x="69" y="97">start</text>
+	<line class="thin" fill="black" x1="80" y1="91" x2="80" y2="95"/>
+	<text class="tiny" x="290" y="97">end</text>
+	<line class="thin" fill="black" x1="300" y1="91" x2="300" y2="95"/>
+</g>
+</svg>
+</body>
+</html>

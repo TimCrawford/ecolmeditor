@@ -1,0 +1,32 @@
+      {
+ <rules>
+    <notation>french</notation>
+    <pitch>65</pitch>
+    <tuning>(-3 -5 -4 -3 -5 -2 -2 -1 -2 -2)</tuning>
+ </rules>
+}
+
+a1(S)a2(S)a3(S)a4(S)a5(S)a6
+a1(S)a3
+a1(S)a4
+a1(S)a5
+a1(S)a6
+|
+a4(S)a5
+a4(S)a6
+|  
+a1(S)Xa
+a2(S)Xa
+a3(Sd)Xa
+a4(S)Xa
+a5(S)Xa
+a6(S)Xa
+|
+a1(S)a3(S)a5
+a2(S)a4(S)a6
+a3(S)a4(S)Xa
+
+|
+c4(F2)(S)a5(S)c6,
+
+|
